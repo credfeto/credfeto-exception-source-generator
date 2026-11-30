@@ -63,10 +63,10 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.16] - 2026-11-16
 ### Added
-- Tests - Added generator and analyzer tests covering exception constructor generation and the missing-constructor analyzer
+- Tests - Added tests for exception constructor generation and the missing-constructor analyzer
 ### Changed
 - Dependencies - Updated Philips.CodeAnalysis.MaintainabilityAnalyzers to 2.2.0
-- Source generator now uses the shared Credfeto.SourceGeneration.Helpers package for code emission, description-attribute lookup and diagnostic registration, so its behaviour is maintained in one place alongside other Credfeto generators
+- Source generator now uses the shared Credfeto.SourceGeneration.Helpers package
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.28.2699
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.143.1843
 - Dependencies - Updated Meziantou.Analyzer to 3.0.341
@@ -76,7 +76,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Dependencies - Updated FunFair.Test to 6.4.7.2960
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.7.2960
 - Dependencies - Updated Nullable.Extended.Analyzer to 1.19.0
-- Tests - Test project now targets .NET 11 and enables runtime-async, so the test suite exercises the new runtime async behaviour
+- Tests - Test project now targets .NET 11 and enables runtime-async
 - SDK - Updated DotNet SDK to 11.0.100
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.142.1766
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.25.2636
@@ -95,7 +95,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.13] - 2026-10-15
 ### Fixed
-- Corrected MSBuild backslash path separators in shared .props files and realigned README.md tables to restore a clean pre-commit baseline (markdownlint, check-msbuild-path-separator); AnalyzerReleases.Shipped.md's markdownlint findings are left unresolved pending credfeto/cs-template#1082, since editing that Roslyn-mandated file content or the repo's protected .markdownlintignore both break the build
+- Fixed MSBuild path separators and README tables; Shipped.md lint awaits credfeto/cs-template#1082
 ### Changed
 - Dependencies - Updated Microsoft.Sbom.Targets to 4.1.13
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.35.0.4138
@@ -166,7 +166,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.4] - 2026-06-17
 ### Fixed
-- Removed InternalsVisibleTo and made internal types public to comply with FFS0051 rule introduced in FunFair.CodeAnalysis 7.2.1.2035
+- Removed InternalsVisibleTo and made internal types public to comply with FFS0051
 ### Changed
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.127.1265
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.1.2035
@@ -175,8 +175,8 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 ## [0.0.3] - 2026-06-12
 ### Fixed
 - Removed tracked IDE file that was inadvertently committed despite being in .gitignore
-- Fixed AnalyzerReleases.Shipped.md and AnalyzerReleases.Unshipped.md to use correct release tracking format required by RS2007
-- Cleared AnalyzerReleases.Unshipped.md - Microsoft.CodeAnalysis.Analyzers 5.3.0 requires empty file when no unreleased entries exist
+- Fixed AnalyzerReleases.Shipped.md and AnalyzerReleases.Unshipped.md format required by RS2007
+- Cleared AnalyzerReleases.Unshipped.md as Microsoft.CodeAnalysis.Analyzers 5.3.0 requires it empty
 ### Changed
 - SDK - Updated DotNet SDK to 10.0.301
 
@@ -186,12 +186,12 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.1] - 2026-06-08
 ### Added
-- Credfeto.Exceptions.SourceGenerator: Roslyn incremental source generator that generates standard exception constructors for partial exception classes
-- Credfeto.Exceptions.SourceGenerator.CodeFixes: Roslyn code fix provider (EXCGEN001) that offers to convert existing exception classes to use the source generator
+- Credfeto.Exceptions.SourceGenerator: generates standard constructors for partial exception classes
+- Credfeto.Exceptions.SourceGenerator.CodeFixes: code fix (EXCGEN001) to adopt the source generator
 - Support for abstract partial exception classes; constructors are generated as protected
 ### Fixed
-- All three projects now pass FunFair.BuildCheck: added missing properties, analyzer packages, and fixed code quality issues flagged by the newly enabled analyzers
-- Implement IEquatable<ExceptionInfo> for correct incremental generator caching; fix DebuggerDisplay for global-namespace classes; replace nullable throw-on-null select with HasValue/GetValueOrDefault
+- All three projects now pass FunFair.BuildCheck: added missing properties and analyzers, fixed issues
+- Implement IEquatable<ExceptionInfo> for generator caching; fix DebuggerDisplay for global namespace
 ### Changed
 - die() must output to stderr so error messages are not swallowed by stdout pipelines
 
