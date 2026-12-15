@@ -69,7 +69,7 @@
     <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Credfeto.SourceGeneration.Helpers" Version="0.0.9.643" GeneratePathProperty="true" IncludeAssets="compile;runtime" PrivateAssets="all" />
+    <PackageReference Include="Credfeto.SourceGeneration.Helpers" Version="0.0.10.697" GeneratePathProperty="true" IncludeAssets="compile;runtime" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
     <None Include="$(PkgCredfeto_SourceGeneration_Helpers)/lib/netstandard2.0/Credfeto.SourceGeneration.Helpers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
